@@ -99,9 +99,9 @@ class MainVM(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun setMode(m: ModeChoice) { mode = m; prefs.mode = m }
+    fun changeMode(m: ModeChoice) { mode = m; prefs.mode = m }
 
-    fun setShare(v: Boolean) { share = v; prefs.shareStorage = v }
+    fun changeShare(v: Boolean) { share = v; prefs.shareStorage = v }
 
     fun checkRoot() {
         rootStatus = "যাচাই হচ্ছে… (root অ্যাপের পপআপে Allow দিন)"
@@ -115,7 +115,7 @@ class MainVM(app: Application) : AndroidViewModel(app) {
         rootStatus = "root পারমিশন চাওয়া হচ্ছে…"
         viewModelScope.launch(Dispatchers.IO) {
             if (RootUtil.request()) {
-                setMode(ModeChoice.ROOT)
+                changeMode(ModeChoice.ROOT)
                 rootStatus = "root পাওয়া গেছে ✔"
                 message = "Root মোড চালু। এখন \"নতুন ইনস্টল\" চাপলে chroot-এ ইনস্টল হবে।"
             } else {

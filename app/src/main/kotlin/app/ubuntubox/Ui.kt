@@ -74,9 +74,9 @@ fun HomeScreen(vm: MainVM) {
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp)) {
                 Text("মোড (নতুন ইনস্টলের জন্য)", style = MaterialTheme.typography.titleMedium)
-                RadioRow(vm.mode == ModeChoice.AUTO, "Auto — root পেলে chroot, না পেলে proot") { vm.setMode(ModeChoice.AUTO) }
+                RadioRow(vm.mode == ModeChoice.AUTO, "Auto — root পেলে chroot, না পেলে proot") { vm.changeMode(ModeChoice.AUTO) }
                 RadioRow(vm.mode == ModeChoice.ROOT, "Root (chroot) — রুট পারমিশন লাগবে") { confirmRoot = true }
-                RadioRow(vm.mode == ModeChoice.NOROOT, "No-root (proot) — রুট ছাড়াই") { vm.setMode(ModeChoice.NOROOT) }
+                RadioRow(vm.mode == ModeChoice.NOROOT, "No-root (proot) — রুট ছাড়াই") { vm.changeMode(ModeChoice.NOROOT) }
                 Spacer(Modifier.height(4.dp))
                 Text("Root অবস্থা: ${vm.rootStatus}")
                 OutlinedButton(onClick = { vm.checkRoot() }) { Text("Root যাচাই করুন") }
@@ -86,7 +86,7 @@ fun HomeScreen(vm: MainVM) {
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(checked = vm.share, onCheckedChange = { vm.setShare(it) })
+                    Checkbox(checked = vm.share, onCheckedChange = { vm.changeShare(it) })
                     Text("ফোনের স্টোরেজ Ubuntu-র সাথে শেয়ার করুন (/sdcard)")
                 }
                 Text(
